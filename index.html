@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPass Studio - Dynamic Password Analyzer & Strengthener</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Main Header -->
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">GPass Studio</div>
+          <div class="brand-subtitle">Cryptographic Password Analyzer & Dynamic Strengthener</div>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div class="security-badge">
+          <span class="pulse-dot"></span>
+          <span>100% Local • No External Transmission</span>
+        </div>
+        <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound Feedback">&#128266;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Application Main Container -->
+  <main class="app-container">
+    
+    <!-- Top Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="analyzer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Analyzer & Strengthener
+      </button>
+      <button class="tab-btn" data-tab="simulator">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Attack & Crack Simulator
+      </button>
+      <button class="tab-btn" data-tab="generator">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Custom Generator
+      </button>
+      <button class="tab-btn" data-tab="history">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+        History & Vault
+      </button>
+    </nav>
+
+    <!-- TAB 1: ANALYZER & STRENGTHENER -->
+    <div id="analyzerTab">
+      
+      <!-- Input Hero Card -->
+      <section class="card input-hero-card">
+        <div class="input-header">
+          <div class="input-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Password Input Analysis</span>
+          </div>
+          <div class="quick-samples">
+            <span style="font-size:0.75rem; color:var(--text-dim); margin-right:4px;">Try samples:</span>
+            <button class="sample-tag" data-val="123456">123456 (Breached)</button>
+            <button class="sample-tag" data-val="qwerty123">qwerty123 (Pattern)</button>
+            <button class="sample-tag" data-val="dragon2024">dragon2024 (Common)</button>
+            <button class="sample-tag" data-val="P@ssw0rd2024!">P@ssw0rd (Leet)</button>
+            <button class="sample-tag" data-val="Falcon-Glacier-Rocket-Titan99!">Passphrase (Strong)</button>
+          </div>
+        </div>
+
+        <div class="password-box-wrapper">
+          <input 
+            type="text" 
+            id="passwordInput" 
+            class="password-input" 
+            placeholder="Type or paste any password to evaluate..."
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <div class="password-actions">
+            <button id="toggleVisibilityBtn" class="icon-btn" title="Toggle visibility">&#128065;</button>
+            <button id="copyInputBtn" class="icon-btn" title="Copy to clipboard">&#128203;</button>
+            <button id="clearInputBtn" class="icon-btn" title="Clear input">&#10005;</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Real-time Rating Banner -->
+        <div class="strength-summary-bar">
+          <div class="strength-gauge-circle">
+            <svg viewBox="0 0 36 36" class="circular-chart">
+              <path class="circle-bg"
+                d="M18 2.0845
+                  a 15.9155 15.9155 0 0 1 0 31.831
+                  a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+              <path id="scoreCircleProgress" class="circle-progress"
+                stroke-dasharray="0, 100"
+                d="M18 2.0845
+                  a 15.9155 15.9155 0 0 1 0 31.831
+                  a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+            </svg>
+            <div id="scoreCircleLabel" class="circle-label">0%</div>
+          </div>
+
+          <div class="strength-status-text">
+            <div id="strengthLabel" class="status-badge">Evaluating...</div>
+            <div id="strengthDesc" class="status-desc">Calculating character pool and search entropy...</div>
+          </div>
+
+          <div class="entropy-pill">
+            <div id="entropyValue" class="entropy-number">0.0 bits</div>
+            <div class="entropy-label">Information Entropy</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Grid -->
+      <section class="analytics-grid">
+        
+        <!-- Card 1: Crack Times -->
+        <div class="card crack-time-card">
+          <div class="card-heading">
+            <span>Estimated Time to Crack</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="crack-scenarios">
+            <div class="scenario-row">
+              <span class="scenario-name">Online Throttled (100/sec):</span>
+              <span id="crackOnline" class="scenario-val">Instant</span>
+            </div>
+            <div class="scenario-row">
+              <span class="scenario-name">Fast Online (10k/sec):</span>
+              <span id="crackOnlineFast" class="scenario-val">Instant</span>
+            </div>
+            <div class="scenario-row">
+              <span class="scenario-name">Offline GPU Rig (100 GH/s):</span>
+              <span id="crackOfflineGPU" class="scenario-val">Instant</span>
+            </div>
+            <div class="scenario-row">
+              <span class="scenario-name">Nation-State Cluster (10 TH/s):</span>
+              <span id="crackNationState" class="scenario-val">Instant</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Composition & Entropy Distribution -->
+        <div class="card">
+          <div class="card-heading">
+            <span>Character Composition</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Total: <strong id="countLength">0</strong> chars</span>
+          </div>
+
+          <div class="char-dist-container">
+            <div class="char-dist-bar">
+              <div id="distLower" class="dist-segment dist-lower" style="width: 0%"></div>
+              <div id="distUpper" class="dist-segment dist-upper" style="width: 0%"></div>
+              <div id="distDigit" class="dist-segment dist-digit" style="width: 0%"></div>
+              <div id="distSymbol" class="dist-segment dist-symbol" style="width: 0%"></div>
+            </div>
+            <div class="char-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span> Lowercase (<span id="countLower">0</span>)</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#8b5cf6"></span> Uppercase (<span id="countUpper">0</span>)</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#10b981"></span> Digits (<span id="countDigit">0</span>)</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#ec4899"></span> Symbols (<span id="countSymbol">0</span>)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Vulnerabilities & Security Policy -->
+        <div class="card">
+          <div class="card-heading">
+            <span>Vulnerabilities & Checks</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <div id="checkLength" class="check-item"><span class="check-icon">&#10007;</span> Minimum 12+ characters</div>
+            <div id="checkUppercase" class="check-item"><span class="check-icon">&#10007;</span> Contains uppercase letters</div>
+            <div id="checkLowercase" class="check-item"><span class="check-icon">&#10007;</span> Contains lowercase letters</div>
+            <div id="checkNumbers" class="check-item"><span class="check-icon">&#10007;</span> Contains numeric digits</div>
+            <div id="checkSymbols" class="check-item"><span class="check-icon">&#10007;</span> Contains special symbols</div>
+            <div id="checkNoRepeat" class="check-item"><span class="check-icon">&#10007;</span> Free of repeated sequences</div>
+            <div id="checkNoSequence" class="check-item"><span class="check-icon">&#10007;</span> Free of keyboard sequences</div>
+            <div id="checkNoDictionary" class="check-item"><span class="check-icon">&#10007;</span> Not in top breached passwords list</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- DYNAMIC STRENGTHENER STUDIO SECTION -->
+      <section class="card strengthen-banner">
+        <div class="strengthen-header">
+          <div class="strengthen-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Dynamic Strengthener Studio</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); max-width:600px;">
+            Choose a hardening strategy below to transform your password into a breach-resistant fortress while maintaining memorability.
+          </p>
+        </div>
+
+        <!-- Strategy Selector Grid -->
+        <div class="strategy-grid">
+          
+          <div class="strategy-card selected" data-strategy="smart">
+            <div>
+              <div class="strategy-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Smart Harden
+              </div>
+              <div class="strategy-desc">
+                Preserves phonetic flow of your password, weaves unpredictable symbol barriers, adjusts casing, and attaches cryptographic salt.
+              </div>
+            </div>
+            <div class="strategy-preview-badge">Balanced • Recommended</div>
+          </div>
+
+          <div class="strategy-card" data-strategy="xkcd">
+            <div>
+              <div class="strategy-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+                XKCD Diceware Passphrase
+              </div>
+              <div class="strategy-desc">
+                Chains 4 memorable vivid words with high-entropy separators and terminal pins. Highest human memorability with 65+ bits of entropy.
+              </div>
+            </div>
+            <div class="strategy-preview-badge">Easy to Type • 100% Memorable</div>
+          </div>
+
+          <div class="strategy-card" data-strategy="leet">
+            <div>
+              <div class="strategy-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Leet & Mask Fusion
+              </div>
+              <div class="strategy-desc">
+                Applies non-deterministic character mutations, boundary brackets, and cryptographic salts to foil dictionary attack masks.
+              </div>
+            </div>
+            <div class="strategy-preview-badge">Hacker-Resistant</div>
+          </div>
+
+          <div class="strategy-card" data-strategy="crypto">
+            <div>
+              <div class="strategy-name">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+                Cryptographic Aegis
+              </div>
+              <div class="strategy-desc">
+                Pure pseudo-random uniform distribution of 24 characters via Web Crypto API. Maximum security for master passwords and API keys.
+              </div>
+            </div>
+            <div class="strategy-preview-badge">Maximum Security (95+ bits)</div>
+          </div>
+
+        </div>
+
+        <!-- Strengthened Output Box -->
+        <div class="strengthened-result-box">
+          <div class="result-row">
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px;">
+                Generated Strengthened Password:
+              </div>
+              <div id="strengthenedPassword" class="strengthened-text">Generating...</div>
+            </div>
+
+            <div class="strengthened-actions">
+              <button id="applyStrengthenedBtn" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                Apply to Input
+              </button>
+              <button id="copyStrengthenedBtn" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Comparative Diff Metrics -->
+          <div class="diff-comparison">
+            <div class="diff-col">
+              <h5>Entropy Improvement</h5>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="diffBeforeEntropy" style="color:var(--text-dim);">0 bits</span>
+                <span>&rarr;</span>
+                <span id="diffAfterEntropy" class="diff-val">0 bits</span>
+              </div>
+            </div>
+            <div class="diff-col">
+              <h5>Offline GPU Crack Time (Hashcat)</h5>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="diffBeforeCrack" style="color:var(--text-dim);">Instant</span>
+                <span>&rarr;</span>
+                <span id="diffAfterCrack" class="diff-val">Instant</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- TAB 2: ATTACK SIMULATOR -->
+    <div id="simulatorTab" class="simulator-panel">
+      <section class="card sim-arena">
+        <div class="card-heading">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span style="font-size:1.1rem; color:#fff; font-weight:700;">Live Attack & Brute-Force Simulator</span>
+          </div>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Real-time Permutation Visualizer</span>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;">
+          Witness how fast an attacker’s cluster tears through a weak password versus how an exponential character space repels trillions of guesses.
+        </p>
+
+        <div class="sim-controls">
+          <label style="font-size:0.85rem; color:var(--text-muted);">Target Password to Attack:</label>
+          <select id="simModeSelect" style="background:#111827; color:#fff; border:1px solid var(--border-color); padding:8px 12px; border-radius:var(--radius-sm); outline:none;">
+            <option value="original">Original Password from Input</option>
+            <option value="strengthened">Current Strengthened Password</option>
+          </select>
+          <button id="startSimBtn" class="btn btn-primary">Launch Attack Simulation</button>
+        </div>
+
+        <div class="sim-matrix-screen">
+          <div style="font-size:0.8rem; color:#6ee7b7; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.1em;">
+            Target Breach Status: <span id="simStatusBadge" style="font-weight:700;">Ready</span>
+          </div>
+          <div id="simTargetDisplay" class="sim-target-display">********</div>
+        </div>
+
+        <div class="sim-stats-grid">
+          <div class="sim-stat-box">
+            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Permutation Trials Tested</div>
+            <div id="simTrialCount" class="sim-stat-val">0</div>
+          </div>
+          <div class="sim-stat-box">
+            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Elapsed Simulation Time</div>
+            <div id="simElapsedTime" class="sim-stat-val">0.00s</div>
+          </div>
+          <div class="sim-stat-box">
+            <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Simulated Hash Speed</div>
+            <div class="sim-stat-val" style="color:var(--accent-cyan);">1.2 Million / sec</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: CUSTOM GENERATOR -->
+    <div id="generatorTab" class="generator-panel">
+      <section class="card">
+        <div class="card-heading">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span style="font-size:1.1rem; color:#fff; font-weight:700;">Custom Cryptographic Password Generator</span>
+          </div>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Web Crypto API Powered</span>
+        </div>
+
+        <div class="slider-container">
+          <div class="slider-header">
+            <span>Password Length</span>
+            <span><strong id="genLengthVal" style="color:var(--accent-cyan); font-size:1.1rem;">20</strong> characters</span>
+          </div>
+          <input type="range" id="genLengthSlider" class="range-slider" min="8" max="64" value="20" />
+        </div>
+
+        <div class="options-grid">
+          <label class="checkbox-label">
+            <input type="checkbox" id="optUpper" class="custom-checkbox" checked />
+            <span>Uppercase Letters (A-Z)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="optLower" class="custom-checkbox" checked />
+            <span>Lowercase Letters (a-z)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="optNumbers" class="custom-checkbox" checked />
+            <span>Numeric Digits (0-9)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="optSymbols" class="custom-checkbox" checked />
+            <span>Special Symbols (!@#$%^&*)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="optNoAmbiguous" class="custom-checkbox" />
+            <span>Exclude Ambiguous (0, O, 1, l, I)</span>
+          </label>
+        </div>
+
+        <div class="strengthened-result-box" style="margin-top:10px;">
+          <div class="result-row">
+            <div id="generatedOutput" class="strengthened-text" style="color:#a78bfa;">Generating...</div>
+            <div class="strengthened-actions">
+              <button id="generateNewBtn" class="btn btn-secondary">&#128257; Regenerate</button>
+              <button id="copyGeneratedBtn" class="btn btn-secondary">&#128203; Copy</button>
+              <button id="sendToAnalyzerBtn" class="btn btn-primary">&#128270; Test in Analyzer</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- TAB 4: LOCAL DATABASE - HISTORY & ENCRYPTED VAULT -->
+    <div id="historyTab" class="history-panel" style="display:none;">
+
+      <section class="card history-card">
+        <div class="card-heading">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+            <span style="font-size:1.1rem; color:#fff; font-weight:700;">Analysis History</span>
+          </div>
+          <span id="dbStatusLine" style="font-size:0.8rem; color:var(--text-muted);">Checking database…</span>
+        </div>
+        <p class="db-note">
+          Everything is stored only in <code>jpass.db</code> on this computer. History records keep a masked preview and metrics — never the plaintext password.
+        </p>
+        <div class="history-toolbar">
+          <span style="font-size:0.9rem; color:var(--text-muted);">Recent analyses: <strong id="historyCount">0</strong></span>
+          <button id="clearHistoryBtn" class="btn btn-secondary">Clear history</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="card history-card">
+        <div class="card-heading">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span style="font-size:1.1rem; color:#fff; font-weight:700;">Encrypted Password Vault</span>
+          </div>
+          <span id="vaultStatus" style="font-size:0.85rem; color:var(--text-muted);">Locked</span>
+        </div>
+        <p class="db-note">
+          Saved passwords are encrypted in your browser with AES-256-GCM using a key derived from your passphrase (PBKDF2-SHA256). Only ciphertext reaches the database.
+        </p>
+        <div class="vault-controls">
+          <input type="password" id="vaultPassphrase" class="vault-input" placeholder="Vault passphrase (sets it on first use)" autocomplete="new-password" />
+          <button id="unlockVaultBtn" class="btn btn-primary">Unlock / Create Vault</button>
+        </div>
+        <div class="vault-controls">
+          <input type="text" id="vaultTitle" class="vault-input" placeholder="Entry label (e.g. Work email)" />
+          <button id="saveVaultBtn" class="btn btn-secondary">Save current password</button>
+          <button id="clearVaultBtn" class="btn btn-secondary">Empty vault</button>
+        </div>
+        <div id="vaultItemsList" class="history-list"></div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
